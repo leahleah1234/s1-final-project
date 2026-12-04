@@ -5,12 +5,12 @@ import java.awt.event.*;
 import java.util.ArrayList;
 
 
-public class Simon extends JPanel implements MouseListener {
+public class Memory extends JPanel implements MouseListener {
 
     Random rand = new Random(); 
  
 
-    public Simon() {
+    public Memory() {
         JFrame myFrame = new JFrame();
         myFrame.setSize(1500, 1000);
         myFrame.add(this);
@@ -23,10 +23,29 @@ public class Simon extends JPanel implements MouseListener {
         Graphics2D g2d = (Graphics2D) g;
         g2d.setStroke(new BasicStroke(10.0f)); 
 
+        //column 1 
         g.fillRect(100, 25, 150, 150);
         g.fillRect(100, 235, 150, 150);
         g.fillRect(100, 445, 150, 150);
         g.fillRect(100, 655, 150, 150);
+
+        //column 2
+        g.fillRect(400, 25, 150, 150);
+        g.fillRect(400, 235, 150, 150);
+        g.fillRect(400, 445, 150, 150);
+        g.fillRect(400, 655, 150, 150);
+
+        //column 3 
+        g.fillRect(700, 25, 150, 150);
+        g.fillRect(700, 235, 150, 150);
+        g.fillRect(700, 445, 150, 150);
+        g.fillRect(700, 655, 150, 150);
+
+        //column 4 
+        g.fillRect(1000, 25, 150, 150);
+        g.fillRect(1000, 235, 150, 150);
+        g.fillRect(1000, 445, 150, 150);
+        g.fillRect(1000, 655, 150, 150);
     }
 
     public void setColors() {

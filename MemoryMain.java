@@ -1,5 +1,5 @@
-public class SimonMain {
+public class MemoryMain {
     public static void main(String[] args) {
-        new Simon();
+        new Memory();
     }
 }
