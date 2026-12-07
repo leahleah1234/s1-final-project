@@ -1,5 +1,5 @@
 public class MemoryMain {
     public static void main(String[] args) {
-        new Memory();
+        new MemoryGame();
     }
 }

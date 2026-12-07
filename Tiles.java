@@ -1,7 +1,7 @@
-import java.util.Random;
+// import java.util.Random;
 import java.awt.*;
-import javax.swing.*;
-import java.awt.event.*;
+// import javax.swing.*;
+// import java.awt.event.*;
 import java.util.ArrayList;
 
 
@@ -12,8 +12,8 @@ public class Tiles {
     private Color color; 
     
     
-    ArrayList<Colors> colors = new ArrayList<Colors>(); 
-    ArrayList<Colors> usedColors = new ArrayList<Colors>(); 
+    ArrayList<Color> colors = new ArrayList<Color>(); 
+    ArrayList<Color> usedColors = new ArrayList<Color>(); 
     
 
 
@@ -24,16 +24,16 @@ public class Tiles {
     g.fillRect(x, y, 150, 150);
     }
 
-   public void makeTiles() {
-      int tilesNeeded = 16;
-      int count = 0; 
-      while (count < tilesNeeded) {
+   // public void makeTiles() {
+   //    int tilesNeeded = 16;
+   //    int count = 0; 
+   //    while (count < tilesNeeded) {
 
-         color.add(Colors);
-         count++;
+   //       color.add(Colors);
+   //       count++;
 
-      }
-   }
+   //    }
+   // }
 
 
 
