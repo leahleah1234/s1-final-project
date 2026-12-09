@@ -8,6 +8,7 @@ import java.awt.Color;
 import java.util.Random;
 import java.util.Comparator;
 import javax.swing.Timer;
+import java.awt.Font;
 
 public class Board extends JPanel implements MouseListener {
 
@@ -80,6 +81,10 @@ public class Board extends JPanel implements MouseListener {
         super.paintComponent(g);
         Graphics2D g2d = (Graphics2D) g;
 
+        g.setColor(Color.BLACK);
+        g.setFont(new Font("Arial", Font.BOLD, 24));
+        g.drawString("Tries: " + tries, 100, 700);
+
         for (int i = 0; i < 16; i++) {
             // g2d.setColor(Color.BLACK);
             Slot slot = this.slots[i];
@@ -150,11 +155,10 @@ public class Board extends JPanel implements MouseListener {
                     evaluateBoard();
                 });
                 timer.setRepeats(false);
-                timer.start();                
+                timer.start();
             }
 
             repaint();
-
 
             // return
 
