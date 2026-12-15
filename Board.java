@@ -96,23 +96,26 @@ public class Board extends JPanel implements MouseListener {
 
         System.out.println("clicked!!!");
 
-        Slot currentSlot = null;
-
-        for (int i = 0; i < slots.length; i++) {
-            Slot slot = slots[i];
-            Rectangle rectangle = slot.getRectangle();
-
-            if (rectangle.contains(e.getX(), e.getY())) {
-                System.out.println("Clicked rectangle " + i);
-                currentSlot = slot;
-                break;
-            }
-        }
+        Slot currentSlot = this.getSelectedSlot(e.getX(), e.getY());
 
         if (currentSlot != null) {
             this.setSelectedSlots(currentSlot);
             repaint();
         }
+    }
+
+    private Slot getSelectedSlot(int x, int y) {        
+        for (int i = 0; i < slots.length; i++) {
+            Slot slot = slots[i];
+            Rectangle rectangle = slot.getRectangle();
+
+            if (rectangle.contains(x, y)) {
+                System.out.println("Clicked rectangle " + i);
+                return slot;
+            }
+        }       
+
+        return null;
     }
 
     private void setSelectedSlots(Slot currentSlot) {
