@@ -110,29 +110,33 @@ public class Board extends JPanel implements MouseListener {
         }
 
         if (currentSlot != null) {
-
-            System.out.println(currentSlot.getRectangle().x);
-
-            Card card = currentSlot.getCard();
-            System.out.println(card);
-            card.setIsFlippedUp(true);
-
-            if (this.selectedSlots[0] == null) {
-                selectedSlots[0] = currentSlot;
-
-            } else {
-                this.tries++;
-                selectedSlots[1] = currentSlot;
-
-                Timer timer = new Timer(2000, f -> {
-                    evaluateBoard();
-                });
-                timer.setRepeats(false);
-                timer.start();
-            }
-
+            this.setSelectedSlots(currentSlot);
             repaint();
         }
+    }
+
+    private void setSelectedSlots(Slot currentSlot) {
+    
+        Card card = currentSlot.getCard();
+        if (card == null) {
+            return;
+        }
+        
+        card.setIsFlippedUp(true);
+
+        if (this.selectedSlots[0] == null) {
+            selectedSlots[0] = currentSlot;
+
+        } else {
+            this.tries++;
+            selectedSlots[1] = currentSlot;
+
+            Timer timer = new Timer(2000, f -> {
+                evaluateBoard();
+            });
+            timer.setRepeats(false);
+            timer.start();
+        }        
     }
 
     public void evaluateBoard() {
